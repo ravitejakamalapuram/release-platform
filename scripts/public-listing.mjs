@@ -69,9 +69,9 @@ export function parsePlayPage(html, pkg) {
   const description = need(divInner(html, /<div[^>]*data-g-id="description"/), 'description (data-g-id=description)', page);
   // The carousel repeats each screenshot once per form factor (the live InvTrack page has 15 slots
   // for 5 images), so count distinct images: the src without its =wNNN-hNNN size suffix.
-  const shots = new Set([...html.matchAll(/<img[^>]*alt="Screenshot image"[^>]*>/g)].map((m) => m[0].match(/\ssrc="([^"=]+)/)?.[1]).filter(Boolean));
+  const shots = new Set([...html.matchAll(/<img[^>]*alt="Screenshot (?:image|\d+ of \d+)"[^>]*>/g)].map((m) => m[0].match(/\ssrc="([^"=]+)/)?.[1]).filter(Boolean));
   // Play refuses to publish a listing with fewer than 2 screenshots: 0 means the markup changed.
-  need(shots.size || '', 'screenshots (img alt="Screenshot image" src)', page);
+  need(shots.size || '', 'screenshots (img alt="Screenshot N of M" src)', page);
   return { title: normaliseText(title), descriptionHash: textHash(description), descriptionLength: normaliseText(description).length, screenshots: shots.size };
 }
 
@@ -97,8 +97,9 @@ export function diffPlayPage(loc, page) {
   const p = `${loc.language}: public `;
   if (normaliseText(loc.title) !== page.title) out.push(`${p}title differs (repo "${normaliseText(loc.title)}", page "${page.title}")`);
   if (textHash(loc.fullDescription) !== page.descriptionHash) out.push(descLine(p, loc.fullDescription, page));
-  // The public carousel shows every screenshot type of the listing in one strip.
-  const want = Object.entries(loc.images ?? {}).filter(([t]) => t.endsWith('Screenshots')).reduce((n, [, list]) => n + list.length, 0);
+  // The public carousel shows every screenshot type of the listing in one strip, and an image
+  // uploaded to several types appears under one URL.
+  const want = new Set(Object.entries(loc.images ?? {}).filter(([t]) => t.endsWith('Screenshots')).flatMap(([, list]) => list.map((i) => i.sha256))).size;
   if (want !== page.screenshots) out.push(`${p}screenshot count differs (repo ${want}, page ${page.screenshots})`);
   return out;
 }
