@@ -16,7 +16,7 @@ import {
   divInner,
   normaliseText,
   parseChromePage,
-  parsePlayPage,
+  parsePlayPage, diffPlayPage,
   planChromeVerify,
   planCommitted,
   publicVerdict,
@@ -66,6 +66,18 @@ test('parsePlayPage reads title, description and the screenshot carousel', () =>
   assert.equal(p.title, 'Inv Track');
   assert.equal(p.screenshots, 2);
   assert.equal(p.descriptionLength, normaliseText(bundle().locales[0].fullDescription).length);
+});
+
+test('parsePlayPage reads the numbered alt text Play serves now ("Screenshot 1 of 15")', () => {
+  let n = 0;
+  const numbered = fixture('play-details').replace(/alt="Screenshot image"/g, () => `alt="Screenshot ${++n} of 2"`);
+  assert.equal(parsePlayPage(numbered, 'com.x').screenshots, 2);
+});
+
+test('diffPlayPage: the same image in several screenshot types shows once on the public page', () => {
+  const shots = [{ sha256: 'a' }, { sha256: 'b' }];
+  const loc = { ...bundle().locales[0], images: { phoneScreenshots: shots, sevenInchScreenshots: shots, tenInchScreenshots: shots } };
+  assert.deepEqual(diffPlayPage(loc, parsePlayPage(fixture('play-details'), 'com.x')), []);
 });
 
 test('parseChromePage skips the summary paragraph and counts carousel clones once', () => {
