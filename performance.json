@@ -1,0 +1,71 @@
+{
+ "generated": "2027-01-02T08:00:59.827Z",
+ "apps": [
+  {
+   "name": "InvTrack",
+   "platform": "Android",
+   "id": "com.invtracker.inv_tracker",
+   "play": {
+    "installs": 11,
+    "uninstalls": 8,
+    "prevInstalls": 15,
+    "prevUninstalls": 17
+   },
+   "ga": {
+    "active": 189,
+    "new": 179,
+    "prevActive": 201,
+    "prevNew": 185,
+    "active7": 40,
+    "active28": 188,
+    "prevActive7": 45,
+    "prevActive28": 192
+   }
+  },
+  {
+   "name": "TelePort",
+   "platform": "Android",
+   "id": "com.carfry369.teleport",
+   "play": {
+    "installs": 11,
+    "uninstalls": 8,
+    "prevInstalls": 12,
+    "prevUninstalls": 10
+   },
+   "ga": {
+    "active": 19,
+    "new": 16,
+    "prevActive": 19,
+    "prevNew": 14,
+    "active7": 4,
+    "active28": 18,
+    "prevActive7": 8,
+    "prevActive28": 19
+   }
+  },
+  {
+   "name": "EchoKit",
+   "platform": "Chrome",
+   "play": null,
+   "ga": null
+  },
+  {
+   "name": "Session Transfer",
+   "platform": "Chrome",
+   "play": null,
+   "ga": null
+  },
+  {
+   "name": "JSON Workbench",
+   "platform": "Chrome",
+   "play": null,
+   "ga": null
+  },
+  {
+   "name": "Telugu New Tab Calendar",
+   "platform": "Chrome",
+   "play": null,
+   "ga": null
+  }
+ ]
+}
